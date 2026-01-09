@@ -12,11 +12,11 @@ All virtual machines in the environment were deployed and managed using **Oracle
 
 The first task of the project was to create the lab environment. This included deploying a Windows Server virtual machine, configuring networking with both external (NAT) and internal network adapters, installing Active Directory Domain Services, promoting the server to a domain controller for a new forest (`adlab.local`), and deploying a Windows client system that was successfully joined to the domain.
 
-![Domain Joined](screenshots/domain_joined.png)
+![Domain Joined](images/domain_joined.png)
 
 ### 2.1 Lab Diagram
 
-![Lab Diagram](screenshots/lab_diagram.png)
+![Lab Diagram](images/lab_diagram.png)
 
 ### 2.2 Addressing Table
 
