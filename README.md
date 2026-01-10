@@ -10,7 +10,7 @@ For the purposes of this lab, security controls were configured manually using t
 
 ## 2. Configuration
 
-All virtual machines in the environment were deployed and managed using **Oracle VirtualBox**. All Microsoft operating systems used in this lab were **evaluation versions** provided by Microsoft for testing and learning purposes.
+All virtual machines in the environment were deployed and managed using **Oracle VirtualBox**. All Microsoft operating systems used in this lab were **evaluation versions** provided by Microsoft for testing and learning purposes. VirtualBox snapshots were utilized to preserve configured system states, allowing for rapid recovery from misconfiguration and enabling iteration during testing.
 
 The first task of the project was to create the lab environment. This included deploying a Windows Server virtual machine, configuring networking with both external (NAT) and internal network adapters, installing Active Directory Domain Services, promoting the server to a domain controller for a new forest (`adlab.local`), and deploying a Windows client system that was successfully joined to the domain.
 
@@ -49,4 +49,10 @@ After a dedicated administrative account was created and verified to have approp
 Finally, a standard user account was created within the UserAccounts OU with no administrative privileges. This account is used for routine client access and testing, ensuring that security controls can be evaluated from a non-privileged context.
 
 ![User account created](images/new_user.png)
+
+### 3.2 Account Lockout Policy
+
+The next hardening measure was to use GPOs, or Group Policy Objects, to enforce a policy on the user accounts. Account Lockout Policy was chosen as an example and enforced according to Microsoft Security Baselines. These measures aid in preventing brute-force attacks directed toward targeted accounts.
+
+
 
