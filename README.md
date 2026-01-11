@@ -32,13 +32,13 @@ The first task of the project was to create the lab environment. This included d
 
 After establishing a functional lab environment, the next step was to implement basic security and hardening measures focused on identity hygiene and privileged access management. 
 
-Hardening measures in this lab were informed by best practices from the Center for Internet Security’s “Active Directory and Group Policy Management Best Practices” document.
+Hardening measures in this lab were informed by best practices from the Center for Internet Security’s “Active Directory and Group Policy Management Best Practices” document, adapted to the scope and objectives of the environment.
 
-### 3.1 Administrative Account Management
+### 3.1 Account Management
 
 The first step in hardening the lab environment was to establish a clear separation between user and administrative accounts, and to reduce risks associated with the default built-in Administrator account.
 
-Dedicated Organizational Units (OUs) were created to group accounts logically, named `UserAccounts` and `Admins`. User accounts were placed in the UserAccounts OU and were included only in the `Domain Users` group, allowing for normal workstation access and testing. Administrative accounts were placed in the `Admins` OU and added to the `Domain Admins` group, granting domain administration priviledges.
+Dedicated Organizational Units (OUs) were created to group accounts logically, named `UserAccounts` and `Admins`. User accounts were placed in the UserAccounts OU and were included only in the `Domain Users` group, allowing for normal workstation access and testing. Administrative accounts were placed in the `Admins` OU and added to the `Domain Admins` group, granting domain administration privileges.
 
 ![Admin account created](images/new_admin.png)
 
@@ -50,9 +50,32 @@ Finally, a standard user account was created within the UserAccounts OU with no 
 
 ![User account created](images/new_user.png)
 
-### 3.2 Account Lockout Policy
+### 3.2 Account Lockout Policy & Auditing
 
-The next hardening measure was to use GPOs, or Group Policy Objects, to enforce a policy on the user accounts. Account Lockout Policy was chosen as an example and enforced according to Microsoft Security Baselines. These measures aid in preventing brute-force attacks directed toward targeted accounts.
+The next hardening measure was the use of Group Policy Objects (GPOs) to enforce security controls across the domain. An Account Lockout Policy was implemented based on Microsoft Security Baselines to mitigate brute-force authentication attempts against accounts in the domain. The policy was linked at the domain level to ensure consistent enforcement across all domain users. In addition to enforcement, advanced audit policies related to authentication failures and account lockouts were enabled within the same GPO to log failed authentication activity through the Windows Event Viewer.
 
+![Account Lockout Policy](images/account_lockout_gpo.png)
 
+Once the GPO was configured, enforced and linked to the domain, policy updates were applied using `gpupdate /force` on the domain controller. the previously created user account (`u-tsalo`) was then intentionally locked out on the client machine by exceeding the lockout threshold.
+
+![Account locked out](images/lockedout.png)
+
+Authentication failures and the resulting account lockout could be viewed on the domain controller using Event Viewer. Multiple Kerberos pre-authentication failures (`ID 4771`) originating from the client system preceded the account lockout event (`ID 4740`). The logs show both the affected account and the originating machine, providing useful information for detecting and responding to potential brute-force attacks.
+
+![Event Viewer logs](images/eventlog.png)
+
+## Future Additions
+
+Active Directory is a vast service and difficult to cover exhaustively within a single lab. The following list outlines planned future additions to the lab environment:
+
+- **Admin tiering**
+- **Disabling legacy protocols**
+- **LDAP signing**
+- **Patching intentionally misconfigured users**
+
+## References
+
+- Cisecurity. Active Directory and Group Policy Management Best Practices: https://www.cisecurity.org/insights/white-papers/active-directory-group-policy-management-best-practices
+
+- Microsoft. Windows Server 2025 Security Baseline: https://www.microsoft.com/en-us/download/details.aspx?id=55319
 
