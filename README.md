@@ -32,7 +32,7 @@ The first task of the project was to create the lab environment. This included d
 
 After establishing a functional lab environment, the next step was to implement basic security and hardening measures focused on identity hygiene and privileged access management. 
 
-Hardening measures in this lab were informed by best practices from the Center for Internet Security’s “Active Directory and Group Policy Management Best Practices” document, adapted to the scope and objectives of the environment.
+Hardening measures in this lab were informed by best practices outlined by the Center for Internet Security’s (CIS) “Active Directory and Group Policy Management Best Practices” document, adapted to the scope and objectives of the environment.
 
 ### 3.1 Account Management
 
@@ -56,7 +56,7 @@ The next hardening measure was the use of Group Policy Objects (GPOs) to enforce
 
 ![Account Lockout Policy](images/account_lockout_gpo.png)
 
-Once the GPO was configured, enforced and linked to the domain, policy updates were applied using `gpupdate /force` on the domain controller. the previously created user account (`u-tsalo`) was then intentionally locked out on the client machine by exceeding the lockout threshold.
+Once the GPO was configured, enforced and linked to the domain, policy updates were applied using `gpupdate /force` on the domain controller. The previously created user account (`u-tsalo`) was then intentionally locked out on the client machine by exceeding the lockout threshold.
 
 ![Account locked out](images/lockedout.png)
 
